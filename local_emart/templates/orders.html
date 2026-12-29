@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block content %}<h1>My orders</h1>{% for o in orders %}<div class="border-bottom py-3">
+<strong>Order #{{ o.pk }}</strong>, ₹{{ o.total }}, {{ o.get_status_display }}
+<div>{% for i in o.items.all %}{{ i.product.name }} × {{ i.quantity }}{% if not forloop.last %}, {% endif %}{% endfor %}</div>
+{% if o.status == "pending" %}<a href="{% url 'pay' o.pk %}">Complete payment</a>{% endif %}</div>{% empty %}<p>No orders yet.</p>{% endfor %}{% endblock %}

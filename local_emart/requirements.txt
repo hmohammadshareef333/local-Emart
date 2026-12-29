@@ -1,0 +1,7 @@
+Django>=5.2,<6
+Pillow
+razorpay
+setuptools<81
+python-dotenv
+dj-database-url
+psycopg[binary]

@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block content %}<div class="narrow"><h1>Order #{{ order.pk }}</h1>
+{% for i in order.items.all %}<p>{{ i.product.name }} × {{ i.quantity }} at ₹{{ i.price }}</p>{% endfor %}
+<p>Deliver to {{ order.full_name }}, {{ order.address }}, {{ order.city }} {{ order.pincode }}</p><p class="fs-4">Total: ₹{{ order.total }}</p>
+{% if ready %}<button class="btn btn-buy" id="pay">Pay now</button>
+<form id="done" method="post" action="{% url 'verify' %}">{% csrf_token %}<input type="hidden" name="razorpay_order_id"><input type="hidden" name="razorpay_payment_id"><input type="hidden" name="razorpay_signature"></form>
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>
+document.getElementById("pay").onclick = () => new Razorpay({
+  key: "{{ key|escapejs }}", order_id: "{{ order.razorpay_order_id|escapejs }}", amount: {{ amount }}, currency: "INR", name: "Local E-mart",
+  handler: r => { const f = document.getElementById("done"); for (const k in r) if (f[k]) f[k].value = r[k]; f.submit(); }
+}).open();
+</script>{% else %}<p class="alert alert-warning">Payment is unavailable. Check the Razorpay test keys in .env and reload.</p>{% endif %}</div>{% endblock %}

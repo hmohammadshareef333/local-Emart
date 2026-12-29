@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block content %}<h1>Your cart</h1>
+{% for r in rows %}<div class="d-flex flex-wrap gap-3 align-items-center border-bottom py-3"><span class="me-auto">{{ r.product.name }}</span>
+<form method="post" action="{% url 'cart_update' r.product.pk %}">{% csrf_token %}
+<button class="btn btn-sm btn-outline-secondary" name="action" value="minus" aria-label="Decrease">−</button> {{ r.qty }}
+<button class="btn btn-sm btn-outline-secondary" name="action" value="add" aria-label="Increase">+</button>
+<button class="btn btn-sm btn-link" name="action" value="remove">Remove</button></form><strong>₹{{ r.subtotal }}</strong></div>
+{% empty %}<p>Your cart is empty. <a href="{% url 'home' %}">Browse products</a></p>{% endfor %}
+{% if rows %}<p class="fs-4 mt-3">Total: ₹{{ total }}</p><a class="btn btn-buy" href="{% url 'checkout' %}">Checkout</a>{% endif %}{% endblock %}
